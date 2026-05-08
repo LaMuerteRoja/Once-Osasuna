@@ -1,0 +1,587 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Once de Osasuna – Elige tu alineación&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: Arial, Helvetica, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f4f4f4;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 780px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.crest {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #c8102e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #1a1a1a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header p {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #666;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#app {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 780px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* ── SIDEBAR ── */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#sidebar {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 185px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sidebar-title {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #888;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.07em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filter-btns {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filter-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 3px 9px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #555;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.15s, color 0.15s, border-color 0.15s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.filter-btn.active {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #c8102e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #c8102e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#players-list {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-height: 540px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-chip {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 5px 7px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #e0e0e0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: grab;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: opacity 0.2s, box-shadow 0.15s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-chip:hover { box-shadow: 0 1px 4px rgba(0,0,0,0.12); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-chip:active { cursor: grabbing; opacity: 0.5; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-chip.on-field { opacity: 0.3; pointer-events: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-chip.hidden { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.chip-num {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #c8102e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-width: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.chip-name { color: #222; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* ── FIELD AREA ── */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#field-area {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field-header {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.formation-select {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 5px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #222;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#eleven-count {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #666;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-left: auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#eleven-count.complete { color: #1a7a3a; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#clear-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 5px 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #555;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.15s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#clear-btn:hover { background: #f0f0f0; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>#field {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #2d7a3a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2px solid #1d5a28;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#field-canvas {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0; left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* ── DROP ZONES ── */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.drop-zone {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 66px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 66px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translate(-50%, -50%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.zone-ring {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1.5px dashed rgba(255,255,255,0.35);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.2s, border-color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.drop-zone.drag-over .zone-ring {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255,255,255,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: rgba(255,255,255,0.9);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.zone-label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: rgba(255,255,255,0.45);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bottom: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(-50%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.03em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* ── PLAYER TOKENS ── */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-token {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 44px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #c8102e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 2.5px solid white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: grab;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translate(-50%, -50%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 2px 6px rgba(0,0,0,0.35);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.1s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-token:active { cursor: grabbing; transform: translate(-50%, -50%) scale(1.1); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.token-num<span class="Apple-converted-space">  </span>{ font-size: 12px; font-weight: 700; color: white; line-height: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.token-name { font-size: 7.5px; color: rgba(255,255,255,0.92); line-height: 1; margin-top: 1px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.token-remove {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: -5px; right: -5px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 16px; height: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(0,0,0,0.72);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 9px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: opacity 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.player-token:hover .token-remove { opacity: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #aaa;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 580px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#app { flex-direction: column; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#sidebar { width: 100%; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#players-list { flex-direction: row; flex-wrap: wrap; max-height: none; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.player-chip { flex: 0 0 auto; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="crest"&gt;CA&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Once de Osasuna&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Elige tu alineación ideal para la próxima jornada&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="app"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="sidebar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="sidebar-title"&gt;Plantilla&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="filter-btns"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="filter-btn active" data-pos="all"&gt;Todos&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="filter-btn" data-pos="Portero"&gt;POR&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="filter-btn" data-pos="Defensa"&gt;DEF&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="filter-btn" data-pos="Medio"&gt;MED&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="filter-btn" data-pos="Delantero"&gt;DEL&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="players-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="field-area"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="field-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;select class="formation-select" id="formation-select"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="4-3-3"&gt;4-3-3&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="4-4-2"&gt;4-4-2&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="4-2-3-1"&gt;4-2-3-1&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="3-5-2"&gt;3-5-2&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="3-4-3"&gt;3-4-3&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="5-3-2"&gt;5-3-2&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="4-1-4-1"&gt;4-1-4-1&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="eleven-count"&gt;0/11&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="clear-btn"&gt;Limpiar once&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;canvas id="field-canvas"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="drop-zones-container"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="tokens-container"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;footer&gt;Club Atlético Osasuna · Selector de alineación&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const players = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:1,<span class="Apple-converted-space">  </span>name:"S. Herrera",<span class="Apple-converted-space">  </span>full:"Sergio Herrera", <span class="Apple-converted-space">  </span>num:1,<span class="Apple-converted-space">  </span>pos:"Portero"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:2,<span class="Apple-converted-space">  </span>name:"Aitor Fdz.", full:"Aitor Fernández",<span class="Apple-converted-space">  </span>num:13, pos:"Portero"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:3,<span class="Apple-converted-space">  </span>name:"Stamatakis", full:"Stamatakis",<span class="Apple-converted-space">        </span>num:31, pos:"Portero"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:4,<span class="Apple-converted-space">  </span>name:"I. Benito",<span class="Apple-converted-space">  </span>full:"Iker Benito", <span class="Apple-converted-space">      </span>num:2,<span class="Apple-converted-space">  </span>pos:"Defensa"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:5,<span class="Apple-converted-space">  </span>name:"Juan Cruz",<span class="Apple-converted-space">  </span>full:"Juan Cruz", <span class="Apple-converted-space">        </span>num:3,<span class="Apple-converted-space">  </span>pos:"Defensa"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:6,<span class="Apple-converted-space">  </span>name:"Herrando", <span class="Apple-converted-space">  </span>full:"Jorge Herrando",<span class="Apple-converted-space">    </span>num:5,<span class="Apple-converted-space">  </span>pos:"Defensa"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:7,<span class="Apple-converted-space">  </span>name:"Rosier", <span class="Apple-converted-space">    </span>full:"Valentin Rosier", <span class="Apple-converted-space">  </span>num:19, pos:"Defensa"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:8,<span class="Apple-converted-space">  </span>name:"J. Galán", <span class="Apple-converted-space">  </span>full:"Javi Galán",<span class="Apple-converted-space">        </span>num:20, pos:"Defensa"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:9,<span class="Apple-converted-space">  </span>name:"Boyomo", <span class="Apple-converted-space">    </span>full:"Enzo Boyomo", <span class="Apple-converted-space">      </span>num:22, pos:"Defensa"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:10, name:"Bretones", <span class="Apple-converted-space">  </span>full:"Abel Bretones", <span class="Apple-converted-space">    </span>num:23, pos:"Defensa"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:11, name:"Catena", <span class="Apple-converted-space">    </span>full:"Alejandro Catena",<span class="Apple-converted-space">  </span>num:24, pos:"Defensa"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:12, name:"Arguibide",<span class="Apple-converted-space">  </span>full:"Arguibide", <span class="Apple-converted-space">        </span>num:41, pos:"Defensa"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:13, name:"L. Torró", <span class="Apple-converted-space">  </span>full:"Lucas Torró", <span class="Apple-converted-space">      </span>num:6,<span class="Apple-converted-space">  </span>pos:"Medio"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:14, name:"Moncayola",<span class="Apple-converted-space">  </span>full:"Jon Moncayola", <span class="Apple-converted-space">    </span>num:7,<span class="Apple-converted-space">  </span>pos:"Medio"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:15, name:"I. Muñoz", <span class="Apple-converted-space">  </span>full:"Iker Muñoz",<span class="Apple-converted-space">        </span>num:8,<span class="Apple-converted-space">  </span>pos:"Medio"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:16, name:"Oroz", <span class="Apple-converted-space">      </span>full:"Aimar Oroz",<span class="Apple-converted-space">        </span>num:10, pos:"Medio"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:17, name:"R. García",<span class="Apple-converted-space">  </span>full:"Rubén García",<span class="Apple-converted-space">      </span>num:14, pos:"Medio"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:18, name:"Moi Gómez",<span class="Apple-converted-space">  </span>full:"Moi Gómez", <span class="Apple-converted-space">        </span>num:16, pos:"Medio"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:19, name:"Mauro",<span class="Apple-converted-space">      </span>full:"Mauro", <span class="Apple-converted-space">            </span>num:26, pos:"Medio"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:20, name:"Osambela", <span class="Apple-converted-space">  </span>full:"Asier Osambela",<span class="Apple-converted-space">    </span>num:29, pos:"Medio"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:21, name:"Raúl García",full:"Raúl García", <span class="Apple-converted-space">      </span>num:9,<span class="Apple-converted-space">  </span>pos:"Delantero"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:22, name:"K. Barja", <span class="Apple-converted-space">  </span>full:"Kike Barja",<span class="Apple-converted-space">        </span>num:11, pos:"Delantero"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:23, name:"Budimir",<span class="Apple-converted-space">    </span>full:"Ante Budimir",<span class="Apple-converted-space">      </span>num:17, pos:"Delantero"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:24, name:"Moro", <span class="Apple-converted-space">      </span>full:"Moro",<span class="Apple-converted-space">              </span>num:18, pos:"Delantero"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:25, name:"V. Muñoz", <span class="Apple-converted-space">  </span>full:"Víctor Muñoz",<span class="Apple-converted-space">      </span>num:21, pos:"Delantero"},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{id:26, name:"Pedroarena", full:"Pedroarena",<span class="Apple-converted-space">        </span>num:27, pos:"Delantero"},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// x: 0=izquierda, 100=derecha (perspectiva del espectador)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// y: 5=portería rival (arriba), 95=nuestra portería (abajo)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const formations = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"4-3-3": [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"POR", x:50, y:91},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"LD",<span class="Apple-converted-space">  </span>x:80, y:75},{label:"DFC",x:62,y:75},{label:"DFC",x:38,y:75},{label:"LI",x:20,y:75},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"MC",<span class="Apple-converted-space">  </span>x:70, y:53},{label:"MCD",x:50,y:53},{label:"MC", x:30,y:53},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"ED",<span class="Apple-converted-space">  </span>x:80, y:30},{label:"DEL",x:50,y:23},{label:"EI", x:20,y:30}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"4-4-2": [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"POR", x:50, y:91},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"LD",<span class="Apple-converted-space">  </span>x:80, y:75},{label:"DFC",x:62,y:75},{label:"DFC",x:38,y:75},{label:"LI",x:20,y:75},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"ED",<span class="Apple-converted-space">  </span>x:80, y:55},{label:"MC", x:62,y:55},{label:"MC", x:38,y:55},{label:"EI",x:20,y:55},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"DC",<span class="Apple-converted-space">  </span>x:63, y:28},{label:"DC", x:37,y:28}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"4-2-3-1": [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"POR", x:50, y:91},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"LD",<span class="Apple-converted-space">  </span>x:80, y:76},{label:"DFC",x:62,y:76},{label:"DFC",x:38,y:76},{label:"LI",x:20,y:76},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"MCD", x:62, y:60},{label:"MCD",x:38,y:60},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"ED",<span class="Apple-converted-space">  </span>x:78, y:43},{label:"MC", x:50,y:43},{label:"EI",x:22,y:43},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"DC",<span class="Apple-converted-space">  </span>x:50, y:23}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"3-5-2": [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"POR", x:50, y:91},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"DFC", x:70, y:76},{label:"DFC",x:50,y:76},{label:"DFC",x:30,y:76},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"CD",<span class="Apple-converted-space">  </span>x:85, y:56},{label:"MC", x:65,y:56},{label:"MCD",x:50,y:56},{label:"MC",x:35,y:56},{label:"CI",x:15,y:56},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"DC",<span class="Apple-converted-space">  </span>x:63, y:28},{label:"DC", x:37,y:28}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"3-4-3": [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"POR", x:50, y:91},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"DFC", x:70, y:76},{label:"DFC",x:50,y:76},{label:"DFC",x:30,y:76},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"CD",<span class="Apple-converted-space">  </span>x:78, y:57},{label:"MC", x:58,y:57},{label:"MC", x:42,y:57},{label:"CI",x:22,y:57},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"ED",<span class="Apple-converted-space">  </span>x:78, y:30},{label:"DC", x:50,y:23},{label:"EI",x:22,y:30}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"5-3-2": [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"POR", x:50, y:91},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"CD",<span class="Apple-converted-space">  </span>x:88, y:73},{label:"DFC",x:70,y:77},{label:"DFC",x:50,y:77},{label:"DFC",x:30,y:77},{label:"CI",x:12,y:73},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"MC",<span class="Apple-converted-space">  </span>x:68, y:54},{label:"MCD",x:50,y:54},{label:"MC",x:32,y:54},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"DC",<span class="Apple-converted-space">  </span>x:63, y:28},{label:"DC", x:37,y:28}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>],</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"4-1-4-1": [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"POR", x:50, y:91},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"LD",<span class="Apple-converted-space">  </span>x:80, y:76},{label:"DFC",x:62,y:76},{label:"DFC",x:38,y:76},{label:"LI",x:20,y:76},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"MCD", x:50, y:64},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"ED",<span class="Apple-converted-space">  </span>x:80, y:47},{label:"MC", x:62,y:47},{label:"MC",x:38,y:47},{label:"EI",x:20,y:47},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{label:"DC",<span class="Apple-converted-space">  </span>x:50, y:22}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let currentFormation = "4-3-3";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let fieldPlayers = {};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let draggingId = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let draggingFromZone = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let currentFilter = "all";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const fieldEl <span class="Apple-converted-space">  </span>= document.getElementById("field");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const canvas<span class="Apple-converted-space">    </span>= document.getElementById("field-canvas");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ctx <span class="Apple-converted-space">      </span>= canvas.getContext("2d");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const zonesC<span class="Apple-converted-space">    </span>= document.getElementById("drop-zones-container");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tokensC <span class="Apple-converted-space">  </span>= document.getElementById("tokens-container");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const countEl <span class="Apple-converted-space">  </span>= document.getElementById("eleven-count");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function drawField() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const W = fieldEl.clientWidth;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const H = Math.round(W * 1.47);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>fieldEl.style.height = H + "px";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas.width<span class="Apple-converted-space">  </span>= W; canvas.height<span class="Apple-converted-space">  </span>= H;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas.style.width<span class="Apple-converted-space">  </span>= W + "px";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas.style.height = H + "px";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.clearRect(0, 0, W, H);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const lc = "rgba(255,255,255,0.42)";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.strokeStyle = lc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.lineWidth <span class="Apple-converted-space">  </span>= 1.5;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const pad = W * 0.05;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const fw<span class="Apple-converted-space">  </span>= W - pad * 2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const fh<span class="Apple-converted-space">  </span>= H - pad * 2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const fx<span class="Apple-converted-space">  </span>= pad, fy = pad;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Borde exterior</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.strokeRect(fx, fy, fw, fh);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Línea de medio</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.beginPath(); ctx.moveTo(fx, fy+fh/2); ctx.lineTo(fx+fw, fy+fh/2); ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Círculo central</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.beginPath(); ctx.arc(fx+fw/2, fy+fh/2, fw*0.15, 0, Math.PI*2); ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.fillStyle = lc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.beginPath(); ctx.arc(fx+fw/2, fy+fh/2, 3, 0, Math.PI*2); ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Área grande portería arriba (rival)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const paW = fw * 0.57, paH = fh * 0.145;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.strokeRect(fx+(fw-paW)/2, fy, paW, paH);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Área pequeña portería arriba</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const gaW = fw * 0.32, gaH = fh * 0.062;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.strokeRect(fx+(fw-gaW)/2, fy, gaW, gaH);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Punto penalti arriba</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.fillStyle = lc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.beginPath(); ctx.arc(fx+fw/2, fy+fh*0.12, 3, 0, Math.PI*2); ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Arco penalti arriba</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.beginPath(); ctx.arc(fx+fw/2, fy+fh*0.12, fw*0.15, 0.18*Math.PI, 0.82*Math.PI); ctx.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Área grande portería abajo (nuestra)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.strokeRect(fx+(fw-paW)/2, fy+fh-paH, paW, paH);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Área pequeña portería abajo</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.strokeRect(fx+(fw-gaW)/2, fy+fh-gaH, gaW, gaH);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Punto penalti abajo</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.fillStyle = lc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.beginPath(); ctx.arc(fx+fw/2, fy+fh-fh*0.12, 3, 0, Math.PI*2); ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Arco penalti abajo</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.beginPath(); ctx.arc(fx+fw/2, fy+fh-fh*0.12, fw*0.15, 1.18*Math.PI, 1.82*Math.PI); ctx.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Esquinas</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const cr = fw * 0.025;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>[[fx,fy,0,Math.PI/2],[fx+fw,fy,Math.PI/2,Math.PI],[fx+fw,fy+fh,Math.PI,1.5*Math.PI],[fx,fy+fh,1.5*Math.PI,2*Math.PI]]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.forEach(([cx,cy,a1,a2]) =&gt; { ctx.beginPath(); ctx.arc(cx,cy,cr,a1,a2); ctx.stroke(); });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function pct(v) { return v + "%"; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function renderZones() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>zonesC.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>formations[currentFormation].forEach((z, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const div<span class="Apple-converted-space">  </span>= document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>div.className <span class="Apple-converted-space">  </span>= "drop-zone";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>div.dataset.zone = i;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>div.style.left<span class="Apple-converted-space">  </span>= pct(z.x);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>div.style.top <span class="Apple-converted-space">  </span>= pct(z.y);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ring = document.createElement("div"); ring.className = "zone-ring";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lbl<span class="Apple-converted-space">  </span>= document.createElement("div"); lbl.className<span class="Apple-converted-space">  </span>= "zone-label"; lbl.textContent = z.label;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>div.appendChild(ring); div.appendChild(lbl);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>div.addEventListener("dragover",<span class="Apple-converted-space">  </span>e =&gt; { e.preventDefault(); div.classList.add("drag-over"); });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>div.addEventListener("dragleave", ()<span class="Apple-converted-space">  </span>=&gt; div.classList.remove("drag-over"));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>div.addEventListener("drop", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e.preventDefault(); div.classList.remove("drag-over");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const pId = parseInt(draggingId); if (!pId) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const zi<span class="Apple-converted-space">  </span>= parseInt(div.dataset.zone);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (fieldPlayers[zi] &amp;&amp; fieldPlayers[zi] !== pId) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (draggingFromZone !== null) fieldPlayers[draggingFromZone] = fieldPlayers[zi];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>else delete fieldPlayers[zi];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (draggingFromZone !== null) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>delete fieldPlayers[draggingFromZone];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fieldPlayers[zi] = pId;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>draggingFromZone = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>zonesC.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function renderTokens() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tokensC.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>Object.entries(fieldPlayers).forEach(([zi, pid]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const z = formations[currentFormation][zi];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const p = players.find(x =&gt; x.id === pid);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!z || !p) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tok = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tok.className<span class="Apple-converted-space">    </span>= "player-token";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tok.style.left <span class="Apple-converted-space">  </span>= pct(z.x);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tok.style.top<span class="Apple-converted-space">    </span>= pct(z.y);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tok.draggable<span class="Apple-converted-space">    </span>= true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tok.dataset.zone = zi;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tok.innerHTML<span class="Apple-converted-space">    </span>= `&lt;span class="token-num"&gt;${p.num}&lt;/span&gt;&lt;span class="token-name"&gt;${p.name.split(" ")[0]}&lt;/span&gt;&lt;div class="token-remove" title="Quitar"&gt;✕&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tok.addEventListener("dragstart", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>draggingId = pid; draggingFromZone = parseInt(zi);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e.dataTransfer.effectAllowed = "move";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tok.querySelector(".token-remove").addEventListener("click", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e.stopPropagation(); delete fieldPlayers[zi]; renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>tokensC.appendChild(tok);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function renderSidebar() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const list <span class="Apple-converted-space">  </span>= document.getElementById("players-list");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>list.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const onField = new Set(Object.values(fieldPlayers));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>players.forEach(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const chip = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chip.className = "player-chip";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (onField.has(p.id)) <span class="Apple-converted-space">                            </span>chip.classList.add("on-field");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (currentFilter !== "all" &amp;&amp; p.pos !== currentFilter) chip.classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chip.draggable = !onField.has(p.id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chip.innerHTML = `&lt;span class="chip-num"&gt;${p.num}&lt;/span&gt;&lt;span class="chip-name"&gt;${p.name}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chip.addEventListener("dragstart", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>draggingId = p.id; draggingFromZone = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e.dataTransfer.effectAllowed = "move";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>list.appendChild(chip);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function updateCount() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const n = Object.keys(fieldPlayers).length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>countEl.textContent = n + "/11";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>countEl.className = n === 11 ? "complete" : "";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function renderAll() { drawField(); renderZones(); renderTokens(); renderSidebar(); updateCount(); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("clear-btn").addEventListener("click", () =&gt; { fieldPlayers = {}; renderAll(); });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("formation-select").addEventListener("change", e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentFormation = e.target.value; fieldPlayers = {}; renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll(".filter-btn").forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.addEventListener("click", () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll(".filter-btn").forEach(b =&gt; b.classList.remove("active"));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.classList.add("active");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentFilter = btn.dataset.pos;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderSidebar();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.addEventListener("resize", renderAll);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderAll();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
